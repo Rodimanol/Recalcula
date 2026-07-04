@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recalcula</title>
+<meta name="theme-color" content="#2C5A49">
+<meta name="description" content="Bitácora de ruta diaria — recalcular sin castigo.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0;background:#F1F3EE}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Persistencia: misma interfaz async que los artefactos, sobre localStorage */
+window.storage = {
+  get: async function (k) { var v = localStorage.getItem(k); return v == null ? null : { value: v }; },
+  set: async function (k, v) { localStorage.setItem(k, v); },
+  delete: async function (k) { localStorage.removeItem(k); }
+};
+</script>
+<script src="react.production.min.js"></script>
+<script src="react-dom.production.min.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
